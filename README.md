@@ -19,6 +19,16 @@ I configured three Conditional Access policies for a pilot group in the Roberts 
 - [Microsoft My Apps](https://myapps.microsoft.com/) to generate a real interactive sign-in.
 - [Report-only sign-in results](https://learn.microsoft.com/en-us/entra/identity/conditional-access/concept-conditional-access-report-only) and the [Conditional Access What If tool](https://learn.microsoft.com/en-us/entra/identity/conditional-access/what-if-tool) to validate the policies.
 
+- ## Policy Design and Business Justification
+
+The Roberts Financial Group pilot evaluated three decisions about cloud access: how users prove their identity, which sign-in locations fit the operating model, and which devices are suitable for handling company data. I scoped the policies to one pilot group and used Report-only mode to evaluate the proposed controls before enforcement.
+
+| Policy | Business justification | What I verified |
+| --- | --- | --- |
+| **Require MFA** | A stolen password could let someone impersonate an employee and reach company resources. Requiring a second factor reduces reliance on the password alone. A small pilot lets IT assess the sign-in experience and identify support needs before a wider rollout. | A real My Apps sign-in returned **Report-only: User action required**. What If also showed that the policy matched the pilot user and was out of scope for a user outside the group. |
+| **Block access outside the United States** | The simulated pilot team works from the U.S., so sign-ins from abroad fall outside its expected operating pattern. Restricting those sign-ins reduces exposure from locations the team does not normally use. Before enforcement, IT would need to account for approved travel and remote work. | The U.S. simulation was excluded because of **Location**. The Canada simulation matched the **Block access** policy in Report-only mode. |
+| **Require a compliant macOS device** | A valid employee sign-in does not establish that the device meets company security requirements. Requiring a compliant Mac supports the business goal of limiting cloud access to devices that meet approved settings, such as disk encryption and minimum OS versions. The macOS scope models a rollout to one device platform first. | What If showed the compliant-device requirement for macOS and listed **Device platform** as the reason the policy did not apply to Windows. The lab verified targeting and the configured requirement. Device enrollment and actual compliance were outside the test scope. |
+
 ## Steps
 
 ### 1. Scope the MFA pilot and verify a real sign-in
